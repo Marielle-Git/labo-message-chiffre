@@ -48,6 +48,22 @@ function shiftOne(letter) {
     return alphabet.charAt(position + 1)
 }
 
+
+function rotateOne(letter) {
+    if (letter === "z") {
+        return "a";
+    }
+
+    if (letter === "Z") {
+        return "A";
+    }
+
+    return shiftOne(letter);
+
+}
+
+
+
 function dechiffrer() {
     console.log("je déchiffre");
 }

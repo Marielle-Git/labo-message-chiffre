@@ -62,6 +62,16 @@ function rotateOne(letter) {
 
 }
 
+function rotate(letter, rot) { // rot = nombre de rotation demandées
+
+    let i = 0; // i = 0 car pas de déplacement, "lettre de départ"
+
+    while (i < rot) { // je reste dans la boucle TANT qu'il y a des rotations à faire
+        letter = rotateOne(letter);
+        i = i + 1; // Mon compteur fait +1 et je continue avec la lettre d'après si je n'ai pas fini mes rotations.
+    }
+    return letter;
+}
 
 
 function dechiffrer() {

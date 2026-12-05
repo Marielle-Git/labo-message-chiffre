@@ -1,0 +1,53 @@
+let btn_chiffrer, btn_dechiffrer;
+
+let phrase = 'kosta aime les pruneaux';
+let alphabet = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'
+
+btn_chiffrer = document.querySelector('#chiffrer');
+btn_dechiffrer = document.querySelector('#dechiffrer');
+
+btn_chiffrer.onclick = chiffrer;
+btn_dechiffrer.onclick = dechiffrer;
+
+
+
+function canshift(character) {
+
+    if (alphabet.indexOf(character) >= 0) {
+        return true;
+    }
+    return false;
+}
+
+
+function chiffrer() { //Je définis une fonction appelée chiffrer.
+    let i = 0; //Je commence à l’indice 0, celui du premier caractère de la phrase.
+
+    while (i < phrase.length) { // Je répète les instructions tant qu’il reste un caractère à examiner.
+
+        let courante = phrase.charAt(i) // Je récupère le caractère de la phrase situé à l’indice i.
+        let position = alphabet.indexOf(courante) // Je cherche sa position dans l’alphabet et j’obtiens -1 s’il est absent.
+
+        if (canshift(courante)) { //Si canshift renvoie true, j’entre dans le bloc qui calcule le caractère suivant.
+
+            let suivante; // Je crée une variable pour y stocker le caractère suivant.
+            suivante = alphabet.charAt(1 + position) // Je prends le caractère situé une position plus loin dans l’alphabet.
+
+            console.log(courante, 'Can shift', suivante); // J’affiche le caractère d’origine, le message « Can shift » et le caractère suivant.
+        }
+        else { // Si canshift renvoie false, j’entre dans ce bloc.
+            console.log(courante, 'Cannot shift');
+        }
+
+        i = i + 1; // J’avance d’un indice pour examiner le caractère suivant de la phrase.
+    }
+}
+
+function shiftOne(letter) {
+    let position = alphabet.indexOf(letter);
+    return alphabet.charAt(position + 1)
+}
+
+function dechiffrer() {
+    console.log("je déchiffre");
+}

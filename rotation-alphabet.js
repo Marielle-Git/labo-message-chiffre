@@ -1,6 +1,6 @@
 let btn_chiffrer, btn_dechiffrer;
 
-let phrase = 'kosta aime les pruneaux';
+let phrase = 'gare';
 let alphabet = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'
 
 btn_chiffrer = document.querySelector('#chiffrer');
@@ -21,11 +21,14 @@ function canshift(character) {
 
 
 function chiffrer() { //Je définis une fonction appelée chiffrer.
-    let i = 0; //Je commence à l’indice 0, celui du premier caractère de la phrase.
+    let i = 0; // Je commence à la position 0
+
+    let copie = "" // Je commence avec une copie vide
 
     while (i < phrase.length) { // Je répète les instructions tant qu’il reste un caractère à examiner.
 
         let courante = phrase.charAt(i) // Je récupère le caractère de la phrase situé à l’indice i.
+        copie = copie + courante; // J'ajoute la lettre que je viens de lire à la fin de la copie
         let position = alphabet.indexOf(courante) // Je cherche sa position dans l’alphabet et j’obtiens -1 s’il est absent.
 
         if (canshift(courante)) { //Si canshift renvoie true, j’entre dans le bloc qui calcule le caractère suivant.
@@ -33,20 +36,26 @@ function chiffrer() { //Je définis une fonction appelée chiffrer.
             let suivante; // Je crée une variable pour y stocker le caractère suivant.
             suivante = alphabet.charAt(1 + position) // Je prends le caractère situé une position plus loin dans l’alphabet.
 
-            console.log(courante, 'Can shift', suivante); // J’affiche le caractère d’origine, le message « Can shift » et le caractère suivant.
+            //console.log(courante, 'Can shift', suivante); // J’affiche le caractère d’origine, le message « Can shift » et le caractère suivant.
         }
         else { // Si canshift renvoie false, j’entre dans ce bloc.
-            console.log(courante, 'Cannot shift');
+            // console.log(courante, 'Cannot shift');
         }
 
         i = i + 1; // J’avance d’un indice pour examiner le caractère suivant de la phrase.
     }
+    console.log(copie); // affiche le mot entier après copie
 }
 
 function shiftOne(letter) {
     let position = alphabet.indexOf(letter);
     return alphabet.charAt(position + 1)
 }
+
+
+
+
+
 
 
 function rotateOne(letter) {
@@ -72,6 +81,18 @@ function rotate(letter, rot) { // rot = nombre de rotation demandées
     }
     return letter;
 }
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 function dechiffrer() {

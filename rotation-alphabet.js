@@ -21,7 +21,32 @@ function canshift(character) {
 
 
 function chiffrer() {
-    console.log("chiffrer")
+
+    let phrase = document.querySelector("#phrase").value; //Je trouve le champ #phrase t je récupère le texte saisi
+    console.log(phrase); // Je vérifie qu'il a bien été récupéré
+
+    let rotation = document.querySelector("#rotation").valueAsNumber; //Je trouve le nombre saisi dans le champ #rotation
+    console.log(rotation); // Je l'affiche pour vérifier
+
+    let messageChiffre = "" // Chaine vide pour le message chiffré$
+    let i = 0; // Je commence à la position 0
+
+    while (i < phrase.length) { // Je répète tant qu'il y a des caractères...
+
+        let courante = phrase.charAt(i); // Je lis le caractère à la position i 
+
+        if (canshift(courante)) { // Je vérifie si le caractère peut shift
+            messageChiffre = messageChiffre + rotate(courante, rotation); // OUI ? : j'ajoute le aractère décallé à la fin du message 
+        }
+        else { // NON ? 
+            messageChiffre = messageChiffre + courante; // : j'ajoute le caractère d'origine (caractères spéciaux, espace, accents...)
+        }
+
+        i = i + 1 // Je passe à la position d'après
+    }
+
+    document.querySelector("#message-chiffre").value = messageChiffre // On affiche le message complet dans le champ de résultat
+
 }
 
 

@@ -28,7 +28,7 @@ function chiffrer() { //Je définis une fonction appelée chiffrer.
     while (i < phrase.length) { // Je répète les instructions tant qu’il reste un caractère à examiner.
 
         let courante = phrase.charAt(i) // Je récupère le caractère de la phrase situé à l’indice i.
-        copie = copie + courante; // J'ajoute la lettre que je viens de lire à la fin de la copie
+        copie = courante + copie; // J'ajoute la lettre que je viens de lire AU DEBUT de la copie
         let position = alphabet.indexOf(courante) // Je cherche sa position dans l’alphabet et j’obtiens -1 s’il est absent.
 
         if (canshift(courante)) { //Si canshift renvoie true, j’entre dans le bloc qui calcule le caractère suivant.
@@ -44,6 +44,7 @@ function chiffrer() { //Je définis une fonction appelée chiffrer.
 
         i = i + 1; // J’avance d’un indice pour examiner le caractère suivant de la phrase.
     }
+    console.log(phrase);
     console.log(copie); // affiche le mot entier après copie
 }
 
@@ -51,6 +52,7 @@ function shiftOne(letter) {
     let position = alphabet.indexOf(letter);
     return alphabet.charAt(position + 1)
 }
+
 
 
 

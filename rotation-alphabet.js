@@ -23,32 +23,31 @@ function canshift(character) {
 
 function chiffrer() {
 
-    let phrase = document.querySelector("#phrase").value; //Je trouve le champ #phrase t je récupère le texte saisi
-    console.log(phrase); // Je vérifie qu'il a bien été récupéré
+    let phrase = document.querySelector("#phrase").value;
+    console.log(phrase);
 
-    let rotation = document.querySelector("#rotation").valueAsNumber; //Je trouve le nombre saisi dans le champ #rotation
-    console.log(rotation); // Je l'affiche pour vérifier
+    let rotation = document.querySelector("#rotation").valueAsNumber;
+    console.log(rotation);
 
-    let messageChiffre = "" // Chaine vide pour le message chiffré$
-    let i = 0; // Je commence à la position 0
+    let messageChiffre = ""
+    let i = 0;
 
-    while (i < phrase.length) { // Je répète tant qu'il y a des caractères...
+    while (i < phrase.length) {
 
-        let courante = phrase.charAt(i); // Je lis le caractère à la position i 
+        let courante = phrase.charAt(i);
 
-        if (canshift(courante)) { // Je vérifie si le caractère peut shift
-            messageChiffre = messageChiffre + rotate(courante, rotation); // OUI ? : j'ajoute le aractère décallé à la fin du message 
+        if (canshift(courante)) {
+            messageChiffre = messageChiffre + rotate(courante, rotation);
         }
-        else { // NON ? 
-            messageChiffre = messageChiffre + courante; // : j'ajoute le caractère d'origine (caractères spéciaux, espace, accents...)
+        else {
+            messageChiffre = messageChiffre + courante;
         }
 
-        i = i + 1 // Je passe à la position d'après
+        i = i + 1
     }
 
-    document.querySelector("#message-chiffre").value = messageChiffre // On affiche le message complet dans le champ de résultat
+    document.querySelector("#message-chiffre").value = messageChiffre
 }
-
 
 
 function shiftOne(letter) {
@@ -74,13 +73,13 @@ function rotateOne(letter) {
 
 
 
-function rotate(letter, rot) { // rot = nombre de rotation demandées
+function rotate(letter, rot) {
 
-    let i = 0; // i = 0 car pas de déplacement, "lettre de départ"
+    let i = 0;
 
-    while (i < rot) { // je reste dans la boucle TANT qu'il y a des rotations à faire
+    while (i < rot) {
         letter = rotateOne(letter);
-        i = i + 1; // Mon compteur fait +1 et je continue avec la lettre d'après si je n'ai pas fini mes rotations.
+        i = i + 1;
     }
     return letter;
 }
@@ -89,35 +88,35 @@ function rotate(letter, rot) { // rot = nombre de rotation demandées
 
 function dechiffrer() {
 
-    let messageRecu = document.querySelector("#message-recu").value; // Je lis le texte entré dans le champ message reçu et je le garde dans la var messageRecu
-    console.log(messageRecu); // Je l'affiche dans la console pour vérifier 
+    let messageRecu = document.querySelector("#message-recu").value;
+    console.log(messageRecu);
 
-    let lectures = document.querySelector("#lectures"); // Je récupère la liste où les résultats vont apparaître.
-    lectures.textContent = ""; // 1. Je vide la liste à chaque clic pour remplacer les anciens résultats.
+    let lectures = document.querySelector("#lectures");
+    lectures.textContent = "";
 
-    let rotation = 0; // Je commence à la rotation 0
+    let rotation = 0;
 
-    while (rotation < 26) { // Je répète tant que c'est < que 26
+    while (rotation < 26) {
 
-        let lecture = ""; // Je créé une chaine vide pour le texte de la rotation
-        let i = 0; // je pars du premier car. du message reçu
+        let lecture = "";
+        let i = 0;
 
-        while (i < messageRecu.length) { // se répère tant qu'il y a des caractères à lire
-            let courante = messageRecu.charAt(i); //  Je lis le caractère à la position i dans le message reçu 
+        while (i < messageRecu.length) {
+            let courante = messageRecu.charAt(i);
 
-            if (canshift(courante)) { // IF le caractère peut shift
-                lecture = lecture + rotate(courante, rotation); // J'ajoute le caractère décalé à la fin de lecture
+            if (canshift(courante)) {
+                lecture = lecture + rotate(courante, rotation);
             }
-            else { // Si non j'ajoute le caractère tel quel
+            else {
                 lecture = lecture + courante;
             }
-            i = i + 1; // passe au caract. d'après
+            i = i + 1;
         }
 
-        let ligne = document.createElement("li"); // Je crée une ligne pour le résultat de cette rotation.
-        ligne.textContent = lecture; // Je mets le texte obtenu dans cette ligne.
-        lectures.appendChild(ligne); // 1. J’ajoute la ligne à la liste affichée sur la page.
+        let ligne = document.createElement("li");
+        ligne.textContent = lecture;
+        lectures.appendChild(ligne);
 
-        rotation = rotation + 1; // Passe à la rotation d'après
+        rotation = rotation + 1;
     }
 }

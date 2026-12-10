@@ -1,6 +1,6 @@
 let btn_chiffrer, btn_dechiffrer;
 
-let phrase = 'gare';
+let phrase = 'radar';
 let alphabet = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'
 
 btn_chiffrer = document.querySelector('#chiffrer');
@@ -46,6 +46,21 @@ function chiffrer() { //Je définis une fonction appelée chiffrer.
     }
     console.log(phrase);
     console.log(copie); // affiche le mot entier après copie
+    console.log(isPalindrome(phrase));
+}
+
+function isPalindrome(mot) { // Elle copie le mot à l'envers PUIS compare les deux versions
+    let i = 0; // Position 0 pour commencer
+    let copie = ""; // Copie vide car début
+
+    while (i < mot.length) { // Je répète tant qu'il y a des lettres à lire
+
+        let courante = mot.charAt(i); // Je lis les lettres à la position i
+        copie = courante + copie; // Je l'ajoute au début de la copie
+        i = i + 1; // Je passe à la lettre d'après
+    }
+    return mot === copie; // Je compare le mot la copie, renvoie true ou false
+
 }
 
 function shiftOne(letter) {
